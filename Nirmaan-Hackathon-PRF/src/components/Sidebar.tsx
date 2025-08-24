@@ -6,6 +6,7 @@ import PlaceInput from './PlaceInput';
 import PlacesList from './PlacesList';
 import RouteInfo from './RouteInfo';
 import MessageArea from './MessageArea';
+import SavedAddresses from './SavedAddresses';
 
 interface SidebarProps {
   onShowMap?: () => void;
@@ -64,6 +65,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onShowMap, isMobile = false }) => {
       
       <div className="controls">
         <div className="controls-content">
+          <SavedAddresses />
+          
           <PlaceInput />
           
           <PlacesList />

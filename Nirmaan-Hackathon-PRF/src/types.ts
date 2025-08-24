@@ -20,6 +20,8 @@ export interface AppState {
     type: 'success' | 'error' | 'loading';
   } | null;
   autocompleteResults: google.maps.places.AutocompletePrediction[];
+  savedAddresses: string[];
+  isLoadingAddresses: boolean;
 }
 
 export interface GoogleMapsState {

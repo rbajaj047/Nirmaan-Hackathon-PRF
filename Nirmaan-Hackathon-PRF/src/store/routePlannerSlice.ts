@@ -7,6 +7,8 @@ const initialState: AppState = {
   isLoading: false,
   message: null,
   autocompleteResults: [],
+  savedAddresses: [],
+  isLoadingAddresses: false,
 };
 
 const routePlannerSlice = createSlice({
@@ -84,6 +86,51 @@ const routePlannerSlice = createSlice({
     clearAutocompleteResults: (state) => {
       state.autocompleteResults = [];
     },
+    
+    setSavedAddresses: (state, action: PayloadAction<string[]>) => {
+      state.savedAddresses = action.payload;
+      state.isLoadingAddresses = false;
+    },
+    
+    setLoadingAddresses: (state, action: PayloadAction<boolean>) => {
+      state.isLoadingAddresses = action.payload;
+    },
+    
+    addSavedAddressToPlaces: (state, action: PayloadAction<string>) => {
+      if (state.places.length >= 10) {
+        state.message = {
+          text: 'Maximum 10 places allowed',
+          type: 'error',
+        };
+        return;
+      }
+      
+      const address = action.payload;
+      const exists = state.places.some(place => place.address === address);
+      if (exists) {
+        state.message = {
+          text: 'This address is already added to your route',
+          type: 'error',
+        };
+        return;
+      }
+      
+      // Parse address to get a readable name
+      const addressParts = address.split(',');
+      const name = addressParts[0].trim();
+      
+      const newPlace: Place = {
+        id: Date.now().toString(),
+        name: name,
+        address: address,
+      };
+      
+      state.places.push(newPlace);
+      state.message = {
+        text: 'Address added to route',
+        type: 'success',
+      };
+    },
   },
 });
 
@@ -97,6 +144,9 @@ export const {
   clearMessage,
   setAutocompleteResults,
   clearAutocompleteResults,
+  setSavedAddresses,
+  setLoadingAddresses,
+  addSavedAddressToPlaces,
 } = routePlannerSlice.actions;
 
 export default routePlannerSlice.reducer;
